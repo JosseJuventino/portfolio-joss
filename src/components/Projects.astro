@@ -1,0 +1,45 @@
+---
+import { Rocket, Star, Moon, Calculator, Code, Zap, Terminal, Gamepad2 } from '@lucide/astro';
+import SectionTitle from './SectionTitle.astro';
+import ProjectCard from './ProjectCard.astro';
+import EasterEggGame from './EasterEggGame.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { projects } from '../data/projects';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const doodles = [
+  { Icon: Rocket, position: '-top-8 right-2 md:-right-10', rotation: '-rotate-12' },
+  { Icon: Star, position: 'top-1/4 -right-1 md:-right-16', rotation: 'rotate-45' },
+  { Icon: Moon, position: 'top-2/3 right-3 md:-right-8', rotation: '' },
+  { Icon: Code, position: 'top-[15%] -left-1 md:-left-14', rotation: '' },
+  { Icon: Calculator, position: 'bottom-[20%] left-2 md:-left-16', rotation: 'rotate-12' },
+  { Icon: Terminal, position: '-bottom-10 left-1/4', rotation: '' },
+  { Icon: Zap, position: '-bottom-8 right-1/4', rotation: '-rotate-12' },
+];
+---
+
+<section id="projects" class="mx-auto w-full max-w-4xl px-6 pt-24">
+  <SectionTitle>{t('projects.title')}</SectionTitle>
+  <div class="relative">
+    {
+      doodles.map(({ Icon, position, rotation }) => (
+        <span class={`absolute text-moss/25 ${position} ${rotation}`} aria-hidden="true">
+          <Icon size={36} stroke-width={2} />
+        </span>
+      ))
+    }
+    <button
+      id="game-trigger"
+      aria-label={t('game.open')}
+      class="absolute top-1/2 -left-2 rotate-6 rounded text-moss/25 transition-all hover:scale-110 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine md:-left-14"
+    >
+      <Gamepad2 size={36} stroke-width={2} />
+    </button>
+    <div class="relative flex flex-col gap-10">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+  <EasterEggGame />
+</section>

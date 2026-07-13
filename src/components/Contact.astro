@@ -1,0 +1,28 @@
+---
+import { Send } from '@lucide/astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="mx-auto w-full max-w-3xl px-6 pt-28 pb-16 text-center">
+  <h2 class="reveal font-display text-4xl font-bold text-pine md:text-5xl">
+    {t('contact.title')}
+  </h2>
+  <p class="reveal mx-auto mt-5 max-w-xl leading-relaxed text-ink/80">
+    {t('contact.body')}
+  </p>
+  <div class="reveal mt-8 flex justify-center">
+    <a
+      href="mailto:jcastillo10b@gmail.com"
+      class="group inline-flex items-center gap-2.5 rounded-full border-2 border-pine px-7 py-3 font-medium text-pine transition-all hover:bg-pine hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+    >
+      <Send
+        size={18}
+        class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
+      {t('contact.cta')}
+    </a>
+  </div>
+</section>

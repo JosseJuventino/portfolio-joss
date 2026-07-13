@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f4ee;
+  --color-cream: #efece2;
+  --color-ink: #1e2a21;
+  --color-pine: #3b5540;
+  --color-moss: #6e8467;
+  --color-leaf: #dce8d0;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-serif, Georgia, serif;
+  --font-body: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-leaf);
+  color: var(--color-pine);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

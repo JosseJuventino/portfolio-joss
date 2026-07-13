@@ -1,0 +1,11 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<footer class="pb-10 text-center text-sm text-moss">
+  {t('footer.designed')}
+  <span class="font-semibold text-pine">Josse Castillo</span>
+</footer>

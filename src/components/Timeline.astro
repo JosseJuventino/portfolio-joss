@@ -1,0 +1,49 @@
+---
+import {
+  Briefcase,
+  Laptop,
+  Presentation,
+  Radio,
+  GraduationCap,
+  School,
+  BookOpen,
+} from '@lucide/astro';
+import SectionTitle from './SectionTitle.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { timeline } from '../data/timeline';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const icons = {
+  work: Briefcase,
+  web: Laptop,
+  teaching: Presentation,
+  radio: Radio,
+  university: GraduationCap,
+  school: School,
+  learning: BookOpen,
+};
+---
+
+<section class="mx-auto w-full max-w-3xl px-6 pt-24">
+  <SectionTitle>{t('timeline.title')}</SectionTitle>
+  <ol class="relative ms-3 border-s-2 border-pine/25">
+    {
+      timeline[lang].map(({ icon, period, title, org, description }) => {
+        const Icon = icons[icon];
+        return (
+          <li class="reveal relative mb-12 ms-8 last:mb-0">
+            <span class="absolute -start-12 flex size-8 items-center justify-center rounded-full bg-leaf ring-4 ring-paper">
+              <Icon size={16} stroke-width={2.25} class="text-pine" />
+            </span>
+            <p class="font-mono text-xs tracking-wide text-moss">{period}</p>
+            <h3 class="mt-1 font-display text-lg font-bold text-pine">{title}</h3>
+            <p class="text-sm font-medium text-ink/70">{org}</p>
+            <p class="mt-1.5 leading-relaxed text-ink/80">{description}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

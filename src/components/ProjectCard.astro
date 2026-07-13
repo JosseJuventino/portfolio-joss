@@ -1,0 +1,55 @@
+---
+import { Eye } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import GithubIcon from './icons/GithubIcon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const linkClass =
+  'inline-flex items-center gap-1.5 rounded font-medium text-pine transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine';
+---
+
+<article
+  class="reveal overflow-hidden rounded-2xl border border-pine/15 bg-cream/70 shadow-sm transition-shadow duration-300 hover:shadow-lg md:flex"
+>
+  <Image
+    src={project.image}
+    alt={`${project.title} — ${t('projects.imageAlt')}`}
+    widths={[420, 840]}
+    sizes="(min-width: 768px) 420px, 100vw"
+    class="h-56 w-full object-cover md:h-auto md:w-1/2"
+  />
+  <div class="flex flex-col gap-3 p-6 md:w-1/2 md:p-8">
+    <h3 class="font-display text-2xl font-bold text-pine">{project.title}</h3>
+    <ul class="flex flex-wrap gap-2">
+      {
+        project.tech.map((tech) => (
+          <li class="rounded-full bg-leaf px-3 py-1 font-mono text-xs text-pine">{tech}</li>
+        ))
+      }
+    </ul>
+    <p class="leading-relaxed text-ink/80">{project.description[lang]}</p>
+    <div class="mt-auto flex gap-6 pt-3">
+      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+        <Eye size={18} stroke-width={2.25} />
+        {t('projects.view')}
+      </a>
+      {
+        project.repoUrl && (
+          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class={linkClass}>
+            <GithubIcon size={18} />
+            {t('projects.viewCode')}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

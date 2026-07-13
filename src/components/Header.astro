@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const basePath = Astro.url.pathname.replace(/^\/en/, '') || '/';
+const enPath = `/en${basePath === '/' ? '' : basePath}`;
+---
+
+<header class="flex items-center justify-end gap-3 px-10 py-8 text-xl">
+  <a
+    href={basePath}
+    aria-current={lang === 'es' ? 'true' : undefined}
+    class:list={[
+      'rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine',
+      lang === 'es' ? 'font-bold text-ink' : 'text-ink/70 hover:text-ink',
+    ]}
+  >
+    ES
+  </a>
+  <span class="text-ink/50" aria-hidden="true">/</span>
+  <a
+    href={enPath}
+    aria-current={lang === 'en' ? 'true' : undefined}
+    class:list={[
+      'rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine',
+      lang === 'en' ? 'font-bold text-ink' : 'text-ink/70 hover:text-ink',
+    ]}
+  >
+    EN
+  </a>
+</header>

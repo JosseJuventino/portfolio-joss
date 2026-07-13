@@ -1,0 +1,117 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<dialog
+  id="game-dialog"
+  class="m-auto rounded-2xl border-2 border-pine/20 bg-paper p-6 text-center shadow-xl backdrop:bg-ink/60"
+>
+  <canvas id="game-canvas" width="300" height="400" class="rounded-lg bg-cream"></canvas>
+  <p id="game-win" class="hidden py-20 font-display text-3xl font-bold text-pine">
+    {t('game.win')}
+  </p>
+  <p class="mt-4 font-mono text-xs text-moss">{t('game.instructions')}</p>
+  <button
+    id="game-close"
+    class="mt-3 rounded font-medium text-pine underline decoration-2 underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+  >
+    {t('game.close')}
+  </button>
+</dialog>
+
+<script>
+  type Box = { x: number; y: number; w: number; h: number; hit?: boolean };
+
+  const dialog = document.getElementById('game-dialog') as HTMLDialogElement;
+  const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
+  const winMessage = document.getElementById('game-win') as HTMLElement;
+  const closeButton = document.getElementById('game-close') as HTMLButtonElement;
+  const trigger = document.getElementById('game-trigger');
+  const ctx = canvas.getContext('2d')!;
+
+  let frameId = 0;
+
+  function startGame() {
+    const { width, height } = canvas;
+    const player = { x: width / 2 - 15, y: height - 20, w: 30, h: 10 };
+    let bullets: Box[] = [];
+    let enemies: Box[] = [];
+
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 5; col++) {
+        enemies.push({ x: 30 + col * 50, y: 30 + row * 30, w: 30, h: 15 });
+      }
+    }
+
+    function handleKey(event: KeyboardEvent) {
+      if (!['ArrowLeft', 'ArrowRight', ' '].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') {
+        player.x = Math.max(0, player.x - 10);
+      } else if (event.key === 'ArrowRight') {
+        player.x = Math.min(width - player.w, player.x + 10);
+      } else {
+        bullets.push({ x: player.x + player.w / 2 - 2, y: player.y - 10, w: 4, h: 10 });
+      }
+    }
+
+    function stop() {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', handleKey);
+      dialog.removeEventListener('close', stop);
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.fillStyle = '#3b5540';
+      ctx.fillRect(player.x, player.y, player.w, player.h);
+
+      bullets.forEach((bullet) => (bullet.y -= 5));
+      bullets = bullets.filter((bullet) => bullet.y + bullet.h > 0);
+      ctx.fillStyle = '#1e2a21';
+      bullets.forEach((bullet) => ctx.fillRect(bullet.x, bullet.y, bullet.w, bullet.h));
+
+      ctx.fillStyle = '#6e8467';
+      enemies.forEach((enemy) => ctx.fillRect(enemy.x, enemy.y, enemy.w, enemy.h));
+
+      bullets.forEach((bullet) => {
+        enemies = enemies.filter((enemy) => {
+          const hit =
+            bullet.x < enemy.x + enemy.w &&
+            bullet.x + bullet.w > enemy.x &&
+            bullet.y < enemy.y + enemy.h &&
+            bullet.y + bullet.h > enemy.y;
+          if (hit) bullet.hit = true;
+          return !hit;
+        });
+      });
+      bullets = bullets.filter((bullet) => !bullet.hit);
+
+      if (enemies.length === 0) {
+        stop();
+        canvas.classList.add('hidden');
+        winMessage.classList.remove('hidden');
+        return;
+      }
+
+      frameId = requestAnimationFrame(loop);
+    }
+
+    canvas.classList.remove('hidden');
+    winMessage.classList.add('hidden');
+    window.addEventListener('keydown', handleKey);
+    dialog.addEventListener('close', stop);
+    frameId = requestAnimationFrame(loop);
+  }
+
+  trigger?.addEventListener('click', () => {
+    dialog.showModal();
+    startGame();
+  });
+
+  closeButton.addEventListener('click', () => dialog.close());
+</script>

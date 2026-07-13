@@ -1,0 +1,83 @@
+---
+import { Send, ArrowDown } from '@lucide/astro';
+import GithubIcon from './icons/GithubIcon.astro';
+import LinkedinIcon from './icons/LinkedinIcon.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="mx-auto w-full max-w-5xl px-6 pt-16 pb-24 md:pt-24">
+  <div class="flex flex-col items-center gap-12 md:flex-row md:items-center md:gap-14">
+    <div class="relative shrink-0">
+      <div class="relative size-52 md:size-56">
+        <img
+          src="/profile.jpg"
+          alt={t('hero.photoAlt')}
+          width="460"
+          height="460"
+          class="relative size-full rounded-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="max-w-xl text-center md:text-left">
+      <h1 class="font-display text-5xl font-bold tracking-tight text-pine md:text-6xl">
+        {t('hero.name')}
+      </h1>
+
+      <p class="mt-2 font-mono text-sm tracking-[0.18em] text-moss">
+        {t('hero.role.dev')} <span class="mx-1 text-pine">|</span> {t('hero.role.design')}
+      </p>
+
+      <div class="mt-4 flex items-center justify-center gap-3 md:justify-start">
+        <a
+          href="https://github.com/Josse2002"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="rounded text-ink transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+        >
+          <GithubIcon size={24} />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/jos%C3%A9-juventino-c-223797200/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="rounded text-ink transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+        >
+          <LinkedinIcon size={24} />
+        </a>
+      </div>
+
+      <p class="mt-4 text-lg leading-relaxed text-ink/85">
+        {t('hero.tagline.before')}{' '}
+        <strong class="font-semibold text-pine">{t('hero.tagline.aesthetics')}</strong>{' '}
+        {t('hero.tagline.middle')}{' '}
+        <strong class="font-semibold text-pine">{t('hero.tagline.usability')}</strong>{t('hero.tagline.after')}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-14 flex flex-wrap justify-center gap-4">
+    <a
+      href="#contact"
+      class="group inline-flex items-center gap-2.5 rounded-full border-2 border-pine bg-pine px-7 py-3 font-medium text-paper transition-all hover:bg-transparent hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+    >
+      <Send
+        size={18}
+        class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
+      {t('hero.cta.contact')}
+    </a>
+    <a
+      href="#projects"
+      class="group inline-flex items-center gap-2.5 rounded-full border-2 border-pine px-7 py-3 font-medium text-pine transition-all hover:bg-pine hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+    >
+      <ArrowDown size={18} class="transition-transform group-hover:translate-y-0.5" />
+      {t('hero.cta.projects')}
+    </a>
+  </div>
+</section>
