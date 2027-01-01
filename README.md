@@ -20,3 +20,11 @@ La configuración de este equipo usa PORTFOLIO_SOURCE=sql. Abre el túnel SSH a 
 Solo la primera vez, ejecuta `bun run db:init` con PORTFOLIO_ADMIN_PASSWORD definida temporalmente en el proceso para sa y sin .env previo. Retira esa variable al terminar. El script crea el usuario de lectura con una contraseña aleatoria y genera .env. Si el usuario ya existe, restaura su contraseña de forma privada siguiendo .env.example. Las tablas con datos no se sobrescriben.
 
 La base ya está inicializada en el VPS actual. No hace falta ejecutar db:init para desarrollar.
+
+## Despliegue automático
+
+Cada cambio en main ejecuta .github/workflows/deploy.yml: revisa los tipos, compila con los datos locales de src/data y publica dist/ en josstsx.dev. También se puede lanzar a mano desde la pestaña Actions.
+
+- GitHub no consulta SQL Server. Si editas las tablas, refleja el cambio en src/data/projects.ts o src/data/timeline.ts; si no, el siguiente despliegue publicará los datos locales.
+- El servidor se prepara una sola vez con deploy/setup-server.sh. Crea el usuario portafolio-deploy, sin sudo, cuya clave solo permite publicar este sitio.
+- La clave privada se guarda en el secreto DEPLOY_SSH_KEY del repositorio. Nunca la agregues a Git.
