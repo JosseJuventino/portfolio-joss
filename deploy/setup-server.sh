@@ -15,7 +15,10 @@ ssh-keygen -l -f "$public_key"
 bash -n "$receiver"
 [ -d "$site" ] && [ ! -L "$site" ]
 
-id "$user" >/dev/null 2>&1 || useradd --system --user-group --no-create-home --home-dir "$home" --shell /bin/sh "$user"
+# Docker images often run as IDs such as 999 or 1000: stay out of that range.
+id "$user" >/dev/null 2>&1 || useradd --system --user-group \
+  -K SYS_UID_MIN=800 -K SYS_UID_MAX=899 -K SYS_GID_MIN=800 -K SYS_GID_MAX=899 \
+  --no-create-home --home-dir "$home" --shell /bin/sh "$user"
 usermod -p '*' "$user"
 install -o root -g root -m 755 "$receiver" /usr/local/bin/deploy-portafolio
 
