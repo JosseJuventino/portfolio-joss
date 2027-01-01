@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://portfolio-joss.vercel.app',
+  site: 'https://josstsx.dev',
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
@@ -15,3 +15,4 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
 });
+

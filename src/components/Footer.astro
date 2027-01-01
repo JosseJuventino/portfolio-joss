@@ -5,7 +5,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<footer class="pb-10 text-center text-sm text-moss">
+<footer class="shell border-t border-pine/15 pt-6 pb-10 text-sm text-moss">
   {t('footer.designed')}
-  <span class="font-semibold text-pine">Josse Castillo</span>
+  <span class="font-semibold text-pine">{t('hero.name')}</span>
 </footer>

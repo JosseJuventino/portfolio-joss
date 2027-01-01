@@ -1,11 +1,6 @@
-import type { ImageMetadata } from 'astro';
-import subway from '../assets/projects/subway.png';
-import mrx from '../assets/projects/mrx.png';
-import vivalauca from '../assets/projects/vivalauca.png';
-
 export type Project = {
   title: string;
-  image: ImageMetadata;
+  image: 'subway' | 'mrx' | 'vivalauca' | 'synapz';
   tech: string[];
   liveUrl: string;
   repoUrl?: string;
@@ -15,17 +10,27 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: 'Subway El Salvador',
-    image: subway,
+    image: 'subway',
     tech: ['Next.js', 'React', 'Strapi'],
     liveUrl: 'https://subwayelsalvador.com/',
     description: {
-      es: 'Sitio web oficial de Subway El Salvador, con menú, promociones, buscador de restaurantes y programa de recompensas. Construido con Next.js y un CMS headless para administrar el contenido.',
-      en: 'Official Subway El Salvador website, featuring the menu, promotions, a restaurant locator, and the rewards program. Built with Next.js and a headless CMS for content management.',
+      es: 'Construí el sitio oficial con Next.js y Strapi. Los clientes pueden consultar promociones, explorar el menú y encontrar restaurantes. El equipo actualiza el contenido desde el CMS.',
+      en: 'I built the official website with Next.js and Strapi. Customers can browse offers, explore the menu and find restaurants, while the team manages content through the CMS.',
+    },
+  },
+  {
+    title: 'Synapz',
+    image: 'synapz',
+    tech: ['.NET', 'Discord.Net', 'Lavalink'],
+    liveUrl: 'https://synapz.josstsx.dev/',
+    description: {
+      es: 'Creé un bot de música para Discord y un panel web para mi comunidad. El panel muestra las pistas más escuchadas, reúne ofertas de videojuegos y permite copiar comandos sin salir de la página.',
+      en: 'I built a Discord music bot and a web dashboard for my community. Members can check the most played tracks, browse game deals and copy bot commands in one place.',
     },
   },
   {
     title: 'MRX Sites',
-    image: mrx,
+    image: 'mrx',
     tech: ['Next.js', 'React', 'REST API'],
     liveUrl: 'https://mrxsites.com/es',
     description: {
@@ -35,7 +40,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Vive la UCA',
-    image: vivalauca,
+    image: 'vivalauca',
     tech: ['Flutter', 'Dart', 'ObjectBox'],
     liveUrl: 'https://vivalauca.vercel.app/#download',
     description: {

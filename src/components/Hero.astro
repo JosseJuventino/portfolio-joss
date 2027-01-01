@@ -1,83 +1,40 @@
 ---
-import { Send, ArrowDown } from '@lucide/astro';
+import { ArrowDown, ArrowUpRight, MapPin } from '@lucide/astro';
 import GithubIcon from './icons/GithubIcon.astro';
 import LinkedinIcon from './icons/LinkedinIcon.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-
 const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
 const t = useTranslations(lang);
 ---
-
-<section class="mx-auto w-full max-w-5xl px-6 pt-16 pb-24 md:pt-24">
-  <div class="flex flex-col items-center gap-12 md:flex-row md:items-center md:gap-14">
-    <div class="relative shrink-0">
-      <div class="relative size-52 md:size-56">
-        <img
-          src="/profile.jpg"
-          alt={t('hero.photoAlt')}
-          width="460"
-          height="460"
-          class="relative size-full rounded-full object-cover"
-        />
-      </div>
+<section class="shell grid items-center gap-6 py-8 md:gap-9 text-center md:grid-cols-[1.55fr_1fr] md:gap-12 md:py-20 md:text-left">
+  <div>
+    <h1 class="font-display text-[clamp(2.9rem,7.3vw,5.9rem)] leading-[1.04] font-bold tracking-[-.06em]">
+      {t('hero.name')}
+    </h1>
+    <p class="mt-2 font-display text-2xl font-medium tracking-tight text-pine sm:text-3xl">{t('hero.role.dev')}</p>
+    <p class="mx-auto mt-4 max-w-[52ch] text-pretty text-base sm:text-lg leading-relaxed text-ink/80 md:mx-0">
+      {es ? 'Trabajo en ' : 'I work at '}<strong class="font-semibold text-pine">Farmacias Económicas</strong>{es
+        ? '. Desarrollo sistemas empresariales, conecto APIs y diseño interfaces con React y TypeScript.'
+        : '. I build enterprise software, integrate APIs and design interfaces with React and TypeScript.'}
+    </p>
+    <div class="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-2 text-sm md:mx-0 md:flex md:max-w-none md:gap-3 md:text-base">
+      <a href="#projects" class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-pine px-1 py-2 md:px-5 md:py-3 font-semibold text-paper transition-colors hover:bg-ink">
+        {t('hero.cta.projects')} <ArrowDown class="max-[360px]:hidden" size={17}/>
+      </a>
+      <a href="#contact" class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border border-pine/40 px-1 py-2 md:px-5 md:py-3 font-semibold text-pine transition-colors hover:bg-leaf">
+        {t('hero.cta.contact')} <ArrowUpRight class="max-[360px]:hidden" size={17}/>
+      </a>
     </div>
-
-    <div class="max-w-xl text-center md:text-left">
-      <h1 class="font-display text-5xl font-bold tracking-tight text-pine md:text-6xl">
-        {t('hero.name')}
-      </h1>
-
-      <p class="mt-2 font-mono text-sm tracking-[0.18em] text-moss">
-        {t('hero.role.dev')} <span class="mx-1 text-pine">|</span> {t('hero.role.design')}
-      </p>
-
-      <div class="mt-4 flex items-center justify-center gap-3 md:justify-start">
-        <a
-          href="https://github.com/Josse2002"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          class="rounded text-ink transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-        >
-          <GithubIcon size={24} />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/jos%C3%A9-juventino-c-223797200/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="rounded text-ink transition-colors hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-        >
-          <LinkedinIcon size={24} />
-        </a>
-      </div>
-
-      <p class="mt-4 text-lg leading-relaxed text-ink/85">
-        {t('hero.tagline.before')}{' '}
-        <strong class="font-semibold text-pine">{t('hero.tagline.aesthetics')}</strong>{' '}
-        {t('hero.tagline.middle')}{' '}
-        <strong class="font-semibold text-pine">{t('hero.tagline.usability')}</strong>{t('hero.tagline.after')}
-      </p>
+    <div class="mt-4 flex flex-wrap items-center justify-center gap-1 md:mt-6 [&>a]:grid [&>a]:size-11 [&>a]:place-items-center text-pine md:justify-start">
+      <a href="https://github.com/JosseJuventino" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={22}/></a>
+      <a href="https://www.linkedin.com/in/jos%C3%A9-juventino-c-223797200/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon size={22}/></a>
+      <span class="flex items-center gap-1.5 border-l border-pine/25 pl-2 text-xs min-[360px]:pl-3 min-[360px]:text-sm"><MapPin size={15}/> Sonsonate, El Salvador</span>
     </div>
   </div>
-
-  <div class="mt-14 flex flex-wrap justify-center gap-4">
-    <a
-      href="#contact"
-      class="group inline-flex items-center gap-2.5 rounded-full border-2 border-pine bg-pine px-7 py-3 font-medium text-paper transition-all hover:bg-transparent hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-    >
-      <Send
-        size={18}
-        class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-      {t('hero.cta.contact')}
-    </a>
-    <a
-      href="#projects"
-      class="group inline-flex items-center gap-2.5 rounded-full border-2 border-pine px-7 py-3 font-medium text-pine transition-all hover:bg-pine hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-    >
-      <ArrowDown size={18} class="transition-transform group-hover:translate-y-0.5" />
-      {t('hero.cta.projects')}
-    </a>
+  <div class="order-first mx-auto md:mr-0 size-36 md:order-last md:size-[min(28vw,330px)]">
+    <div class="size-full overflow-hidden rounded-full">
+      <img src="/profile.jpg" fetchpriority="high" alt={t('hero.photoAlt')} width="900" height="900" class="size-full object-cover"/>
+    </div>
   </div>
 </section>

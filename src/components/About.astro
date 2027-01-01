@@ -1,64 +1,42 @@
 ---
-import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import avatar from '../assets/github-avatar.jpg';
 import SectionTitle from './SectionTitle.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-
-const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/tech/*.{webp,svg}', {
-  eager: true,
-});
-
-const technologies = [
-  { name: 'React', file: 'react.webp' },
-  { name: 'Next.js', file: 'nextjs.svg' },
-  { name: 'Astro', file: 'astro.svg' },
-  { name: 'JavaScript', file: 'javascript.webp' },
-  { name: 'Tailwind', file: 'tailwind.webp' },
-  { name: 'Node.js', file: 'node.webp' },
-  { name: 'Express', file: 'express.webp' },
-  { name: 'Firebase', file: 'firebase.webp' },
-  { name: 'Docker', file: 'docker.svg' },
-  { name: 'MySQL', file: 'mysql.webp' },
-  { name: 'SQL Server', file: 'SQL.webp' },
-  { name: 'Git', file: 'git.webp' },
-  { name: 'HTML', file: 'HTML.webp' },
-  { name: 'CSS', file: 'css.webp' },
-  { name: 'Figma', file: 'figma.webp' },
-].map(({ name, file }) => ({ name, src: icons[`../assets/tech/${file}`].default.src }));
+const es = lang === 'es';
+const rows = [
+  { name: 'Frontend', items: [{ src: '/devicons/react.svg', label: 'React' }, { src: '/devicons/nextjs-icon.svg', label: 'Next.js' }, { src: '/devicons/typescript-icon.svg', label: 'TypeScript' }, { src: '/devicons/astro-icon.svg', label: 'Astro' }, { src: '/devicons/tailwind-icon.svg', label: 'Tailwind' }] },
+  { name: 'Backend', items: [{ src: '/devicons/c-sharp.svg', label: 'C#' }, { src: '/devicons/dotnet.svg', label: '.NET' }, { src: '/devicons/nodejs-icon.svg', label: 'Node.js' }, { src: '/devicons/express.svg', label: 'Express' }, { src: '/devicons/c-plusplus.svg', label: 'C++' }] },
+  { name: es ? 'Datos y herramientas' : 'Data and tools', items: [{ src: '/devicons/microsoft-sql-server.svg', label: 'SQL Server' }, { src: '/devicons/mysql-icon.svg', label: 'MySQL' }, { src: '/devicons/docker-icon.svg', label: 'Docker' }, { src: '/devicons/git-icon.svg', label: 'Git' }, { src: '/devicons/linux-tux.svg', label: 'Linux' }] },
+];
+const bio = es ? [
+  'Soy José Juventino Castillo Hernández. Vivo en Sonsonate y curso el último año de Ingeniería Informática en la UCA, donde también fui instructor de programación en C++.',
+  'En SW Inventa trabajé en facturación electrónica e integración de APIs REST. Hoy soy desarrollador full-stack en Farmacias Económicas.',
+  'Me interesa diseñar software que sea fácil de mantener. Trabajo con Scrum y organizo las tareas en ClickUp.'
+] : [
+  'I’m José Juventino Castillo Hernández, based in Sonsonate. I’m in my final year of Computer Engineering at UCA, where I also taught C++ programming.',
+  'At SW Inventa, I worked on electronic invoicing and REST API integrations. I’m now a full-stack developer at Farmacias Económicas.',
+  'I enjoy designing software that’s easy to maintain. I work with Scrum and use ClickUp to organize tasks.'
+];
 ---
-
-<section class="mx-auto w-full max-w-4xl px-6 pt-24">
+<section id="about" class="shell pt-14 sm:pt-24">
   <SectionTitle>{t('about.title')}</SectionTitle>
-  <div class="flex flex-col gap-12 md:flex-row md:items-start md:gap-14">
-    <div class="reveal flex flex-col gap-4 leading-relaxed text-ink/85 md:w-3/5">
-      <p>
-        {t('about.p1.before')}{' '}
-        <strong class="font-semibold text-pine">{t('about.p1.highlight')}</strong>{t('about.p1.after')}
-      </p>
-      <p>
-        {t('about.p2.before')}{' '}
-        <strong class="font-semibold text-pine">{t('about.p2.highlight')}</strong>{t('about.p2.after')}
-      </p>
-      <p>{t('about.p3')}</p>
+  <div class="grid items-center gap-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+    <div class="space-y-4 text-base sm:text-lg leading-relaxed">
+      {bio.map(line => <p>{line}</p>)}
+      <a class="inline-flex items-center gap-3 font-semibold text-pine hover:underline" href="https://github.com/JosseJuventino">
+        <Image src={avatar} width={48} height={48} class="rounded-full" alt=""/> @JosseJuventino ↗
+      </a>
     </div>
-    <ul class="reveal grid grid-cols-4 gap-x-4 gap-y-6 md:w-2/5 md:grid-cols-3 md:gap-8">
-      {
-        technologies.map(({ name, src }) => (
-          <li class="flex flex-col items-center gap-2">
-            <img
-              src={src}
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-              class="size-12 object-contain transition-transform duration-300 hover:scale-110 md:size-14"
-            />
-            <span class="font-mono text-[10px] tracking-wide text-moss">{name}</span>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="divide-y divide-pine/15 rounded-3xl border border-pine/15 bg-surface/50 px-3 sm:px-6">
+      {rows.map(row => <div class="py-5">
+        <h3 class="mb-4 font-display text-lg font-bold">{row.name}</h3>
+        <ul class="grid grid-cols-5">{row.items.map(item => <li class="text-center text-[clamp(.625rem,3vw,.8125rem)] font-semibold sm:text-sm">
+          <img class="mx-auto mb-2 size-8 object-contain sm:size-10" src={item.src} alt="" loading="lazy"/>{item.label}
+        </li>)}</ul>
+      </div>)}
+    </div>
   </div>
 </section>

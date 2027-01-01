@@ -1,46 +1,22 @@
-# Astro Starter Kit: Basics
+# José Castillo · Portafolio
 
-```sh
-bun create astro@latest -- --template basics
-```
+Astro 7, Tailwind CSS 4 y SQL Server. Las rutas / y /en se generan en HTML estático. La foto y las capturas son locales. El texto de la portada y la biografía se edita en src/i18n/ui.ts.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Desarrollo
 
-## 🚀 Project Structure
+Usa Node 22.12 o superior y Bun. Instala con `bun install --frozen-lockfile`. Inicia con `bun run dev --background` y detén el servidor con `bunx astro dev stop`. Ejecuta `bun run check` y `bun run build` antes de publicar dist/.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Datos
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+La configuración de este equipo usa PORTFOLIO_SOURCE=sql. Abre el túnel SSH a SQL Server antes de arrancar Astro o compilar. En este PC lo abre %LOCALAPPDATA%\SynapzVault\SQLServer\Conectar.cmd. El cliente solo se conecta a 127.0.0.1 y usa el puerto indicado en PORTFOLIO_SQL_PORT (11433 por defecto). El túnel debe verificar la identidad del servidor porque SQL Server utiliza un certificado autofirmado.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- Base PortfolioJoss. El usuario portfolio_reader solo necesita SELECT en dbo.Projects y dbo.Timeline. Su contraseña está en .env, excluido de Git. Nunca uses variables PUBLIC_ para credenciales.
+- Los campos es y en de Projects almacenan las descripciones. tech es una lista JSON. image identifica la ilustración local. Timeline usa una fila por idioma y posición. Edita las tablas con tu cuenta de mantenimiento. Reinicia Astro en desarrollo o vuelve a compilar para reflejar cambios.
+- La compilación SQL falla si no puede consultar la base, para evitar publicar información obsoleta. Sin PORTFOLIO_SOURCE o con valor local, se usan los datos de src/data/projects.ts y src/data/timeline.ts. Estos archivos también sirven como datos iniciales y no se actualizan solos.
+- Para publicar la versión SQL en alojamiento estático, compila con el túnel activo y publica dist/. Un proveedor que compile desde Git sin acceso al túnel usará los datos locales si no se configura la fuente. No abras el puerto de SQL Server a Internet.
 
-## 🧞 Commands
+## Inicialización de una base nueva
 
-All commands are run from the root of the project, from a terminal:
+Solo la primera vez, ejecuta `bun run db:init` con PORTFOLIO_ADMIN_PASSWORD definida temporalmente en el proceso para sa y sin .env previo. Retira esa variable al terminar. El script crea el usuario de lectura con una contraseña aleatoria y genera .env. Si el usuario ya existe, restaura su contraseña de forma privada siguiendo .env.example. Las tablas con datos no se sobrescriben.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+La base ya está inicializada en el VPS actual. No hace falta ejecutar db:init para desarrollar.
