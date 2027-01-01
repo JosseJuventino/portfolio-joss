@@ -19,11 +19,18 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
   es: [
     {
       icon: 'work',
-      period: 'Abr 2025 — Actualidad',
-      title: 'Full-Stack Developer',
+      period: 'Dic 2026 — Actualidad',
+      title: 'Programador full-stack',
+      org: 'Farmacias Económicas · El Salvador',
+      description: 'Trabajo en el desarrollo de software para la operación de la cadena de farmacias.',
+    },
+    {
+      icon: 'work',
+      period: 'Abr 2025 — Dic 2026',
+      title: 'Desarrollador full-stack',
       org: 'SW Inventa, S.A. de C.V. · San Salvador',
       description:
-        'Desarrollo y optimización de servicios web, integración de APIs y mejora del frontend con React.js. Mantenimiento de sistemas backend escalables con Node.js y Express, con entornos en Docker y despliegues CI/CD.',
+        'Desarrollé el sitio oficial de Subway El Salvador. Mantuve herramientas de facturación electrónica para las tiendas e integré sus bases de datos de SQL Server con servicios en Node.js y Express. Automaticé despliegues con Docker y CI/CD.',
     },
     {
       icon: 'web',
@@ -31,7 +38,7 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
       title: 'Desarrollador Web',
       org: 'Refuerzo Escolar William Mendoza · Antiguo Cuscatlán',
       description:
-        'Diseño web y consumo de APIs REST, configuración de servidores y automatización de despliegues con pipelines CI/CD. Frontend construido con frameworks modernos de JavaScript y UI responsiva.',
+        'Construí en un monorepo el sitio en Next.js y TypeScript, el formulario de postulación y la API REST. Migré la plataforma a la segunda versión de la API y automaticé la instalación del servidor y los despliegues.',
     },
     {
       icon: 'teaching',
@@ -47,15 +54,15 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
       title: 'Desarrollador Web',
       org: 'Radio Paz',
       description:
-        'Rediseño del sitio web con optimización de carga, desarrollo de un panel de administración de contenido y refinamiento de UI/UX enfocado en rendimiento y accesibilidad.',
+        'Rediseñé el sitio para agilizar la carga y mejorar la accesibilidad. Desarrollé un panel para que el equipo de la radio pudiera publicar y editar contenidos.',
     },
     {
       icon: 'university',
-      period: '2021 — 2027',
+      period: 'May 2021 — Nov 2027',
       title: 'Ingeniería Informática',
       org: 'Universidad Centroamericana José Simeón Cañas (UCA)',
       description:
-        'Formación universitaria en ingeniería de software, adquiriendo conocimientos sólidos en áreas clave de la informática y la tecnología.',
+        'Curso el último año de la carrera. También impartí laboratorios de estructuras de datos en C++.',
     },
     {
       icon: 'school',
@@ -77,11 +84,18 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
   en: [
     {
       icon: 'work',
-      period: 'Apr 2025 — Present',
+      period: 'Dec 2026 — Present',
+      title: 'Full-stack Developer',
+      org: 'Farmacias Económicas · El Salvador',
+      description: 'I develop software that supports the pharmacy chain’s operations.',
+    },
+    {
+      icon: 'work',
+      period: 'Apr 2025 — Dec 2026',
       title: 'Full-Stack Developer',
       org: 'SW Inventa, S.A. de C.V. · San Salvador',
       description:
-        'Development and optimization of web services, API integration, and frontend improvements with React.js. Maintenance of scalable backend systems with Node.js and Express, with Dockerized environments and CI/CD deployments.',
+        'I built the official Subway El Salvador website. I maintained electronic invoicing tools used daily in stores and connected store databases in SQL Server to Node.js and Express services. I deployed updates with Docker and CI/CD.',
     },
     {
       icon: 'web',
@@ -89,7 +103,7 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
       title: 'Web Developer',
       org: 'Refuerzo Escolar William Mendoza · Antiguo Cuscatlán',
       description:
-        'Web design and REST API consumption, server configuration, and deployment automation with CI/CD pipelines. Frontend built with modern JavaScript frameworks and responsive UI.',
+        'I built the Next.js and TypeScript site, application form and REST API in one monorepo. I migrated the platform to v2 of the API and automated server setup and deployments.',
     },
     {
       icon: 'teaching',
@@ -105,15 +119,15 @@ export const timeline: Record<'es' | 'en', TimelineItem[]> = {
       title: 'Web Developer',
       org: 'Radio Paz',
       description:
-        'Website redesign with load optimization, development of an admin dashboard for content management, and UI/UX refinement focused on performance and accessibility.',
+        'I redesigned the website for faster loading and better accessibility, then built a dashboard so the radio team could publish and edit content.',
     },
     {
       icon: 'university',
-      period: '2021 — 2027',
+      period: 'May 2021 — Nov 2027',
       title: "Bachelor's Degree in Computer Software Engineering",
       org: 'Universidad Centroamericana José Simeón Cañas (UCA)',
       description:
-        'University education in software engineering, building solid knowledge in key areas of computer science and technology.',
+        'I’m in my final year at UCA, where I also taught C++ data structures labs.',
     },
     {
       icon: 'school',
